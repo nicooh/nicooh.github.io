@@ -15,7 +15,7 @@ type ProjectCardProps = {
 export function ProjectCard({ title, category, year, href, cover }: ProjectCardProps) {
   return (
     <article>
-      <a className={styles.card} href={href}>
+      <a className={styles.card} href={href} data-cursor="view">
         {cover && (
           <Image
             alt={cover.alt}

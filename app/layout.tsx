@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import CustomCursor from "./components/custom-cursor/custom-cursor";
 import "./globals.css";
+import "./components/custom-cursor/cursor.css";
 
 const portfolioFont = localFont({
   src: "../public/fonts/PPNeueMontreal-Regular.woff2",
@@ -18,7 +20,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={portfolioFont.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CustomCursor />
+      </body>
     </html>
   );
 }
