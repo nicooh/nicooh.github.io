@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --palette-blue: #072ac8;
+  --palette-orange: #f44611;
+  --palette-gray: #eaeaea;
+  --palette-charcoal: #191919;
+  --palette-black: #000000;
+  --palette-white: #ffffff;
+
+  --background: var(--palette-gray);
+  --foreground: var(--palette-black);
+  --accent: var(--palette-blue);
+  --contact-background: var(--palette-orange);
+  --contact-foreground: var(--palette-charcoal);
+  --media-background: var(--palette-charcoal);
+  --inverse: var(--palette-white);
+  --cta-background: var(--palette-white);
+
+  --type-family: var(--font-portfolio, "PP Neue Montreal TT"), "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  --type-weight: 400;
+  --type-display: clamp(3.25rem, 8.542vw, 10.25rem);
+  --type-footer-title: clamp(2.875rem, 6.667vw, 8rem);
+  --type-project-title: clamp(1.75rem, 3.2vw, 3rem);
+  --type-contact-link: clamp(1.5rem, 3vw, 2.5rem);
+  --type-bio: clamp(1.375rem, 2.5vw, 2.25rem);
+  --type-cta: clamp(1.125rem, 2.4vw, 2rem);
+  --type-editorial: clamp(1.125rem, 1.5vw, 1.5rem);
+  --type-coordinate: 1.25rem;
+  --type-meta: 1rem;
+  --leading-display: calc(192 / 164);
+  --leading-footer-title: 1.5;
+  --leading-bio: 1.2;
+  --tracking-display: -0.05em;
+  --tracking-bio: -0.02em;
+  --tracking-editorial: -0.03em;
+
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-72: 4.5rem;
+  --page-gutter: var(--space-16);
+  --grid-gap: var(--space-16);
+  --layout-columns: 6;
+  --project-columns: 2;
+  --project-ratio: 936 / 650;
+  --badge-size: 6rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--accent);
+  --color-contact: var(--contact-background);
+  --color-media: var(--media-background);
+  --color-inverse: var(--inverse);
+  --font-sans: var(--type-family);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (max-width: 47.999rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --layout-columns: 1;
+    --project-columns: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--type-family);
+    font-size: var(--type-meta);
+    font-weight: var(--type-weight);
+    line-height: 1.5;
+  }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--palette-white);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--palette-black);
+  }
+}
+
+@layer components {
+  .page-margin {
+    padding-inline: var(--page-gutter);
+  }
+
+  .layout-grid,
+  .project-grid {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .layout-grid {
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+  }
+
+  .type-display {
+    font-size: var(--type-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .editorial-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-16);
+    padding: clamp(var(--space-16), 3vw, var(--space-40))
+      clamp(var(--space-24), 5vw, var(--space-72));
+    background: var(--cta-background);
+    color: var(--foreground);
+    font-size: var(--type-cta);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-editorial);
+    text-transform: uppercase;
+  }
+
+  .editorial-cta:hover {
+    background: var(--accent);
+    color: var(--inverse);
+  }
 }

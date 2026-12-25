@@ -1,0 +1,55 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  aspect-ratio: var(--project-ratio);
+  background: var(--media-background);
+  color: var(--inverse);
+  text-transform: uppercase;
+}
+
+.cover {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.cover + .caption::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 68%), rgb(0 0 0 / 55%) 60%, transparent);
+  content: "";
+}
+
+.caption {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  gap: var(--space-16);
+  padding: clamp(var(--space-16), 2vw, var(--space-24));
+}
+
+.meta {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  font-size: var(--type-meta);
+}
+
+.title {
+  align-self: center;
+  font-size: var(--type-project-title);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: anywhere;
+}
+
+.title span {
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+.card:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

@@ -1,0 +1,21 @@
+.badge {
+  display: block;
+  width: var(--badge-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.label {
+  fill: var(--inverse);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-editorial);
+}
+
+.dot {
+  fill: var(--contact-background);
+}
+
+.badge:hover .dot {
+  fill: var(--inverse);
+}
