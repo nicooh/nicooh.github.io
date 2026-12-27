@@ -1,3 +1,10 @@
+## Working Rules
+
+- Make the smallest change that satisfies the request. No unrequested refactors, sections, or effects.
+- Look for an existing component, token, or helper before creating one.
+- Ask when a requirement is ambiguous.
+
+
 # Project Instructions
 
 ## Stack and Current Structure
@@ -9,9 +16,13 @@
 
 ## Project Content
 
-- When introducing case studies, use `content/progetti/<slug>.mdx`, with one file per project and build-time frontmatter validation. Reject duplicate slugs and entries with missing required fields before publication.
+- When introducing case studies, use `content/projects/<slug>.mdx`, with one file per project and build-time frontmatter validation. Reject duplicate slugs and entries with missing required fields before publication.
 - Use `lib/projects.ts` as the single entry point for reading, validating, and sorting projects. The home page, project index, and detail pages all use this source. Move the existing project data out of `app/page.tsx` during the migration and add new projects as content files.
 - Save covers as `public/projects/<slug>/cover.webp` and keep other project images in the same folder. Use `next/image` with alt text appropriate to the context. Reuse `--project-ratio` (`936 / 650`) for cards and optimize images before adding them to the static export.
+
+## Case Study Frontmatter
+
+- Required: `title`, `description`, `year`, `coverAlt`, `order`. Sort by `order`, ascending.
 
 ## Consistency Rules
 
