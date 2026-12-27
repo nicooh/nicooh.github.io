@@ -37,6 +37,8 @@
   --tracking-bio: -0.02em;
   --tracking-editorial: -0.03em;
 
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
   --space-16: 1rem;
   --space-24: 1.5rem;
   --space-40: 2.5rem;
@@ -48,6 +50,9 @@
   --project-columns: 2;
   --project-ratio: 936 / 650;
   --badge-size: 6rem;
+  --header-row: 2.75rem;
+  --header-rows: 1;
+  --header-height: calc(var(--space-12) + var(--header-rows) * var(--header-row) + var(--space-16));
 }
 
 @theme inline {
@@ -64,10 +69,21 @@
   :root {
     --layout-columns: 1;
     --project-columns: 1;
+    --header-rows: 2;
+  }
+}
+
+@media (max-width: 22rem) {
+  :root {
+    --header-rows: 3;
   }
 }
 
 @layer base {
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
@@ -85,6 +101,11 @@
 }
 
 @layer components {
+  .site-shell {
+    position: relative;
+    padding-top: var(--header-height);
+  }
+
   .page-margin {
     padding-inline: var(--page-gutter);
   }

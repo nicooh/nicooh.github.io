@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import CustomCursor from "./components/custom-cursor/custom-cursor";
+import Header from "./components/header/Header";
 import "./globals.css";
 import "./components/custom-cursor/cursor.css";
 
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={portfolioFont.variable}>
-      <body>
+      <body id="top" className="site-shell">
+        <Header />
         {children}
         <CustomCursor />
       </body>

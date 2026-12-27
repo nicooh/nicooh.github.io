@@ -5,19 +5,6 @@ import styles from "./page.module.css";
 export default function Home() {
   return (
     <>
-      <a className={styles.skipLink} href="#main">
-        Skip to content
-      </a>
-
-      <header className={`page-margin ${styles.header}`} id="top">
-        <a className={styles.brand} href="#top">NICOOH</a>
-        <nav className={styles.nav} aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-
       <main id="main" tabIndex={-1}>
         <section className={`page-margin layout-grid ${styles.hero}`} aria-labelledby="hero-title">
           <h1 className={`type-display ${styles.heroTitle}`} id="hero-title">NICOOH</h1>

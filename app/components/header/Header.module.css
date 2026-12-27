@@ -1,0 +1,137 @@
+@reference "../../globals.css";
+
+.header {
+  @apply absolute inset-0 grid grid-cols-12 items-start gap-4 bg-transparent pointer-events-none leading-5;
+  padding-inline: var(--page-gutter);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-editorial);
+}
+
+.skipLink {
+  @apply fixed z-10 p-4;
+  inset: var(--space-16) auto auto var(--page-gutter);
+  background: var(--cta-background);
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.header > * {
+  @apply sticky z-10 row-start-1 top-3;
+}
+
+.brand,
+.menu,
+.languages {
+  @apply flex items-center gap-6 min-h-[var(--header-row)] backdrop-blur-[4px] pointer-events-auto px-2 uppercase;
+}
+
+.brand {
+  @apply col-start-1 justify-self-start text-brand -translate-x-2 ;
+}
+
+.menu,
+.languages {
+  @apply mix-blend-difference text-inverse;
+
+}
+
+.menu {
+  /* Column 10 ends at the fifth column of the six-column page grid. */
+  @apply col-span-full justify-self-center md:col-start-2 md:col-end-11 lg:justify-self-end;
+}
+
+.languages {
+  @apply col-span-full justify-self-end right-[8rem];
+}
+
+.menu > *,
+.languages > * {
+  @apply flex items-center gap-2 min-h-[var(--header-row)];
+}
+
+.header [aria-disabled="true"] {
+  opacity: 0.65;
+}
+
+.header a:hover {
+  /* to change */
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* Temporary artwork. Keep the glow stationary while the record turns. */
+.record {
+  @apply col-start-12 justify-self-end aspect-square rounded-full top-4 w-10;
+  background: linear-gradient(120deg, var(--accent), var(--media-background), var(--palette-orange));
+}
+
+.record::before,
+.record::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.record::before {
+  background: inherit;
+  filter: blur(var(--space-16));
+  scale: 1.6;
+  opacity: 0.55;
+}
+
+.record::after {
+  background:
+    radial-gradient(circle, var(--inverse) 3%, var(--palette-orange) 4% 12%, transparent 13%),
+    repeating-radial-gradient(circle, transparent 0 1px, color-mix(in srgb, var(--inverse) 24%, transparent) 2px),
+    conic-gradient(from 25deg, var(--media-background), var(--accent) 15%, var(--background) 22%,
+      var(--media-background) 35% 54%, var(--background) 68%, var(--accent) 75%, var(--media-background));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .record::after {
+    animation: spin 8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (max-width: 79.999rem) {
+  .languages {
+    right: var(--space-72);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .menu {
+    top: calc(var(--space-12) + var(--header-row));
+  }
+}
+
+@media (max-width: 26rem) {
+  .menu {
+    width: calc(100% + var(--space-16));
+    justify-content: space-between;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 22rem) {
+  .menu {
+    @apply justify-center col-span-6;
+    max-width: 18rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .menu,
+  .languages {
+    @apply mix-blend-normal;
+   
+  }
+}
